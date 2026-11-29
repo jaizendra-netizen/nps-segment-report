@@ -1,0 +1,10 @@
+{
+  "name": "nps-segment-report",
+  "description": "Ruby CLI and library: net promoter score overall and per segment from 0 to 10 scores in a CSV, promoter and detractor counts, MIT",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

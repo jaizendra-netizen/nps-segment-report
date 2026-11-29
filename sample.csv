@@ -1,0 +1,16 @@
+respondent_id,segment,score
+r01,Segment A,10
+r02,Segment A,9
+r03,segment a,8
+r04,Segment A,6
+r05,Segment B,10
+r06,Segment B,10
+r07,Segment B,9
+r08,Segment B,7
+r09,Segment B,3
+r10,Segment C,4
+r11,Segment C,6
+r12,Segment C,9
+r13,Segment C,7
+r14,Segment D,10
+r15,Segment D,2

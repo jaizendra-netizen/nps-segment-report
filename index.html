@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nps-segment-report | OneGTMLab</title>
+<meta name="description" content="Ruby CLI and library: net promoter score overall and per segment from 0 to 10 scores in a CSV, promoter and detractor counts, MIT">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1>nps-segment-report</h1>
+<p>Ruby command line tool and library. Give it a CSV of survey responses with a segment label and a 0 to 10 score. It counts promoters, passives and detractors overall and per segment, works out the score for each, hides segments with too few responses, and names the best and the worst segment shown.</p>
+<p>Part of the <a href="https://www.onegtmlab.dev">OneGTMLab</a> free GTM tools. Background on the idea: <a href="https://www.onegtmlab.dev/tool-directory/crm/hubspot">HubSpot</a>.</p>
+<h2>Install</h2>
+<pre class="notranslate"><code class="notranslate">gem install nps-segment-report
+</code></pre>
+<h2>Use</h2>
+<p>CSV columns: respondent_id, segment, score. The segment is a label from your own data. It is trimmed and compared ignoring upper and lower case, and the first spelling seen is shown. The score is a whole number from 0 to 10 that you collected. The definition is fixed: promoters score 9 or 10, passives 7 or 8, detractors 0 to 6. The score is the promoter share minus the detractor share, in percentage points, from -100.0 to 100.0. It is worked from the exact counts and then rounded half up to 1 decimal, so it can differ by 0.1 from the difference of the two rounded shares printed beside it (46.7 minus 33.3 is 13.4, the score is 13.3). Shares are rounded half up to 1 decimal. Segments are sorted by score, highest first, then by name. Segments with fewer responses than --min-responses (a whole number of 1 or more, default 1, set by you) are hidden and the number hidden is printed; the best and the worst segment are taken from the segments shown, and a tie is printed as a tie. The tool reads no survey platform and does not say what a score means for a segment; small segments swing a lot, which is what --min-responses is for. A respondent_id that appears twice (ignoring case) is an error. A missing file, a missing column, a score that is not a whole number from 0 to 10 or an empty segment (the row is named), a bad --min-responses, an unknown option or a CSV with no rows stops the run with an error and a non-zero exit code.</p>
+<pre class="notranslate"><code class="notranslate">$ ruby bin/nps-segment-report sample.csv --min-responses 3
+responses: 15
+
+overall      count   share
+promoters        7   46.7%
+passives         3   20.0%
+detractors       5   33.3%
+score: 13.3
+
+segment   responses promoters passives detractors   score
+Segment B         5         3        1          1    40.0
+Segment A         4         2        1          1    25.0
+Segment C         4         1        1          2   -25.0
+
+segments hidden (fewer than 3 responses): 1
+best segment: Segment B (40.0)
+worst segment: Segment C (-25.0)
+</code></pre>
+<h2>Test</h2>
+<pre class="notranslate"><code class="notranslate">ruby test/run.rb
+</code></pre>
+<p>Offline, no network calls, no dependencies beyond the language runtime. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/nps-segment-report">github.com/jaizendra-netizen/nps-segment-report</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

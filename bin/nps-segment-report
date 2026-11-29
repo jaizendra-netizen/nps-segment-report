@@ -1,0 +1,18 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/nps_segment_report'
+
+if ARGV.empty? || ARGV.include?('-h') || ARGV.include?('--help')
+  warn "usage: nps-segment-report responses.csv [--min-responses N]\n" \
+       "CSV columns: respondent_id, segment, score. More: https://www.onegtmlab.dev/tool-directory/crm/hubspot"
+  exit 2
+end
+
+begin
+  path, min = NpsSegmentReport.parse_args(ARGV)
+  rows = NpsSegmentReport.from_csv(File.read(path))
+  print NpsSegmentReport.render(NpsSegmentReport.analyze(rows, min_responses: min))
+rescue ArgumentError, Errno::ENOENT, Errno::EISDIR, CSV::MalformedCSVError => e
+  abort "error: #{e.message}"
+end
